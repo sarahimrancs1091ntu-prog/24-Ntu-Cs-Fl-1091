@@ -1,0 +1,66 @@
+
+// Name: Sarah Imran
+// Week Homework 3
+
+#include <WiFi.h>
+
+// WiFi credentials
+const char* ssid = "eduroam";
+const char* password = "kmt7Q9Nz";
+
+// Static network configuration
+IPAddress local_IP(10, 10, 0, 200);
+IPAddress gateway(10, 10, 0, 1);
+IPAddress subnet(255, 255, 255, 0);
+IPAddress primaryDNS(8, 8, 8, 8);
+IPAddress secondaryDNS(8, 8, 4, 4);
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  // Set ESP32 to Station mode
+  WiFi.mode(WIFI_STA);
+
+  // Configure Static IP
+  if (!WiFi.config(local_IP, gateway, subnet,
+                   primaryDNS, secondaryDNS)) {
+    Serial.println("Static IP configuration failed!");
+  }
+
+  Serial.println("Connecting to WiFi...");
+
+  // Connect to WiFi
+  WiFi.begin(ssid, password);
+
+  // Wait for connection
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println();
+  Serial.println("WiFi Connected Successfully!");
+
+  // Display network information
+  Serial.println("\nNetwork Configuration:");
+
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.localIP());
+
+  Serial.print("Gateway: ");
+  Serial.println(WiFi.gatewayIP());
+
+  Serial.print("Subnet Mask: ");
+  Serial.println(WiFi.subnetMask());
+
+  Serial.print("Primary DNS: ");
+  Serial.println(WiFi.dnsIP(0));
+
+  Serial.print("Secondary DNS: ");
+  Serial.println(WiFi.dnsIP(1));
+}
+
+void loop() {
+  // No repeated task required
+}
